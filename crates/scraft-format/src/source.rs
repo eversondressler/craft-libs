@@ -99,7 +99,7 @@ impl VideoSource {
 
 /// Audio read from somewhere other than memory (a file paged from disk): the app that makes one
 /// decides how it is held and when it is loaded.
-pub trait PagedAudio: Send + Sync + std::fmt::Debug {
+pub trait DiskAudio: Send + Sync + std::fmt::Debug {
     /// Samples per channel.
     fn frames(&self) -> usize;
     /// How many channels it has.
@@ -117,7 +117,7 @@ pub trait PagedAudio: Send + Sync + std::fmt::Debug {
 pub struct SourceAudio {
     pub buffer: AudioBuffer,
     pub peaks: Vec<Peaks>,
-    pub paged: Option<Arc<dyn PagedAudio>>,
+    pub paged: Option<Arc<dyn DiskAudio>>,
 }
 
 impl SourceAudio {
@@ -126,7 +126,7 @@ impl SourceAudio {
         SourceAudio { buffer, peaks, paged: None }
     }
     /// A source at `sample_rate` whose audio is read through `paged` rather than held.
-    pub fn paged(sample_rate: u32, paged: Arc<dyn PagedAudio>) -> Self {
+    pub fn paged(sample_rate: u32, paged: Arc<dyn DiskAudio>) -> Self {
         SourceAudio { buffer: AudioBuffer { sample_rate, channels: Vec::new() }, peaks: Vec::new(), paged: Some(paged) }
     }
     pub fn frames(&self) -> usize {
