@@ -14,15 +14,15 @@ workspace = true
 # storytold at the revision SoundCraft uses, so the session types match theirs when only this crate
 # is patched.
 [dependencies]
-craft-audio = { git = "https://github.com/storytold/craft-libs", rev = "a841cab0cc5ddec1edde041ffb1cdb42de709d0a", features = ["lossless-encode", "peaks"] }
-craft-midi = { git = "https://github.com/storytold/craft-libs", rev = "a841cab0cc5ddec1edde041ffb1cdb42de709d0a", features = ["serde"] }
-craft-time = { git = "https://github.com/storytold/craft-libs", rev = "a841cab0cc5ddec1edde041ffb1cdb42de709d0a" }
-craft-zip = { git = "https://github.com/storytold/craft-libs", rev = "a841cab0cc5ddec1edde041ffb1cdb42de709d0a" }
+craft-audio = { git = "https://github.com/storytold/craft-libs", rev = "c2c3e688497d62992bf993c1b527426cc57579c9", features = ["lossless-encode", "peaks"] }
+craft-midi = { git = "https://github.com/storytold/craft-libs", rev = "c2c3e688497d62992bf993c1b527426cc57579c9", features = ["serde"] }
+craft-time = { git = "https://github.com/storytold/craft-libs", rev = "c2c3e688497d62992bf993c1b527426cc57579c9" }
+craft-zip = { git = "https://github.com/storytold/craft-libs", rev = "c2c3e688497d62992bf993c1b527426cc57579c9" }
 serde.workspace = true
 serde_json.workspace = true
 thiserror.workspace = true
 
 [dev-dependencies]
 craft-testkit = { workspace = true }
-craft-audio = { git = "https://github.com/storytold/craft-libs", rev = "a841cab0cc5ddec1edde041ffb1cdb42de709d0a", features = ["decode", "serde"] }
+craft-audio = { git = "https://github.com/storytold/craft-libs", rev = "c2c3e688497d62992bf993c1b527426cc57579c9", features = ["decode", "serde"] }
 proptest.workspace = true
